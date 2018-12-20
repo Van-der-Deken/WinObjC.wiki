@@ -35,7 +35,9 @@ To build the SDK from source, follow the steps below:
 2. Ensure that you have WinObjC.Tools installed
 3. From the repo root run the following from a **powershell** window:  
     `.\.tools\nuget.exe restore .\tools\tools.sln`
+
     Alternatively, you can try from the repo root run the following from a **Developer Command Prompt** window (don't forget to turn off automatic package restore and unload `NugetRestore` as for Frameworks):
+    
     `msbuild /t:Restore /p:BuildProjectReferences=false .\tools\tools.sln`
 4. Open the tools\tools.sln in Visual Studio 2017
 5. Build for the Platform and Configuration of your choice. NOTE: "Any CPU" builds for **both** ARM and x86
