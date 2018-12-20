@@ -10,10 +10,10 @@ If you'd like to build the SDK from source, you can use the following process:
 
     `git clone https://github.com/Microsoft/WinObjC`
 5. From the repo root run the following from a **powershell** window:
-```
-  .\init.ps1
-```
+    
+    `.\init.ps1`
 6. From the repo root run the following from a **Developer Command Prompt** window:
+
     `msbuild /t:Restore /p:BuildProjectReferences=false .\build\build.sln`
 
 
@@ -22,7 +22,7 @@ To build the SDK from source, follow the steps below:
 
 1. Ensure that you have WinObjC.Tools installed.
 2. Open the build\build.sln in Visual Studio 2017
-3. Turn off automatic package restore inside Visual Studio (via **Tools - NuGet Package Manager - Package Manager Settings - unset "Automatically check for missing packages during build in Visual Studio"**)
+3. Turn off automatic package restore inside Visual Studio (via **Tools - NuGet Package Manager - Package Manager Settings -** unset **"Automatically check for missing packages during build in Visual Studio"**)
 4. Unload `NugetRestore` project
 5. Build for the Platform and Configuration of your choice. NOTE: "Any CPU" builds for **both** ARM and x86
 6. build\OutputPackages will contain the built NuGet packages
