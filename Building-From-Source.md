@@ -12,8 +12,9 @@ If you'd like to build the SDK from source, you can use the following process:
 5. From the repo root run the following from a **powershell** window:
 ```
   .\init.ps1
-  .\.tools\nuget.exe restore .\build\build.sln
 ```
+6. From the repo root run the following from a **Developer Command Prompt** window:
+    `msbuild /t:Restore /p:BuildProjectReferences=false .\build\build.sln`
 
 
 # Building from Source (Frameworks)
@@ -21,8 +22,10 @@ To build the SDK from source, follow the steps below:
 
 1. Ensure that you have WinObjC.Tools installed.
 2. Open the build\build.sln in Visual Studio 2017
-3. Build for the Platform and Configuration of your choice. NOTE: "Any CPU" builds for **both** ARM and x86
-4. build\OutputPackages will contain the built NuGet packages
+3. Turn off automatic package restore inside Visual Studio (via **Tools - NuGet Package Manager - Package Manager Settings - unset "Automatically check for missing packages during build in Visual Studio"**)
+4. Unload `NugetRestore` project
+5. Build for the Platform and Configuration of your choice. NOTE: "Any CPU" builds for **both** ARM and x86
+6. build\OutputPackages will contain the built NuGet packages
 
 # Building from Source (Tools / Language)
 To build the SDK from source, follow the steps below:
@@ -32,6 +35,8 @@ To build the SDK from source, follow the steps below:
 2. Ensure that you have WinObjC.Tools installed
 3. From the repo root run the following from a **powershell** window:  
     `.\.tools\nuget.exe restore .\tools\tools.sln`
+    Alternatively, you can try from the repo root run the following from a **Developer Command Prompt** window (don't forget to turn off automatic package restore and unload `NugetRestore` as for Frameworks):
+    `msbuild /t:Restore /p:BuildProjectReferences=false .\tools\tools.sln`
 4. Open the tools\tools.sln in Visual Studio 2017
 5. Build for the Platform and Configuration of your choice. NOTE: "Any CPU" builds for **both** ARM and x86
 6. tools\OutputPackages will contain the built NuGet packages
